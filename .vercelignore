@@ -1,0 +1,14 @@
+# Never ship these to the build
+.git/
+.devcontainer/
+.github/
+public/
+resources/
+node_modules/
+.vercel/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
