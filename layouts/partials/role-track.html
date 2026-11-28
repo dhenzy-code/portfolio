@@ -1,0 +1,7 @@
+{{/* Expects a dict: (dict "role" $role) */}}
+{{ $r := .role }}
+<a class="role-card" href="{{ $r.url | relURL }}">
+  <h3>{{ $r.title }}</h3>
+  <p>{{ $r.blurb }}</p>
+  <span class="role-card-cta" aria-hidden="true">View labs →</span>
+</a>

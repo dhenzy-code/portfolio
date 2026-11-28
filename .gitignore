@@ -1,0 +1,16 @@
+# Hugo build output & caches
+/public/
+/resources/_gen/
+/.hugo_build.lock
+
+# Node (only if you ever add tooling; keep out of the way)
+/node_modules/
+
+# Vercel
+/.vercel/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

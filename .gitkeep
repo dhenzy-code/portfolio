@@ -1,0 +1,20 @@
+content/
+  about/
+  experience/
+  certifications/
+  projects/
+    network-labs/
+    automation/
+    systems/
+  resume/
+  contact/
+layouts/
+  _default/
+  partials/
+  _default/_markup/
+static/
+  css/
+  images/
+  resume/          # resume.pdf placeholder lands here later (batch 8)
+archetypes/
+assets/            # reserve for future SCSS/assets pipeline

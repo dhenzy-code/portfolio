@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ now.Year }} {{ site.Params.author }}. Built with Hugo. No trackers.</p>
+    <ul class="footer-links">
+      {{ with site.Params.github }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
+      {{ with site.Params.linkedin }}<li><a href="{{ . }}">LinkedIn</a></li>{{ end }}
+      {{ with site.Params.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+    </ul>
+  </div>
+</footer>

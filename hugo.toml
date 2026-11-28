@@ -1,0 +1,49 @@
+baseURL = "https://REPLACE-ME.vercel.app/"
+locale = "en-US"
+defaultContentLanguage = "en"
+title = "TODO: Your Name — Network & Systems Engineer"
+enableRobotsTXT = true
+enableGitInfo = false
+
+# Keep the build lean; drop these if you later want tag/category pages
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true            # required for Mermaid + inline HTML in content
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    style = "github"           # dark override handled in CSS
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[params]
+  author = "TODO: Your Name"
+  description = "TODO: one-line positioning statement (network & systems, open to all tracks)"
+  socialImage = "/images/social-default.png"   # TODO: replace placeholder image
+  email = "TODO: you@example.com"
+  github = "https://github.com/TODO"
+  linkedin = "https://www.linkedin.com/in/TODO"
+
+[params.roles]
+  [[params.roles.items]]
+    key = "network"
+    title = "Network Engineering"
+    blurb = "TODO: routing, switching, labs (OSPF, BGP, VLANs)."
+    url = "/projects/network-labs/"
+  [[params.roles.items]]
+    key = "systems"
+    title = "Systems Administration"
+    blurb = "TODO: Linux, Windows Server, virtualization."
+    url = "/projects/systems/"
+  [[params.roles.items]]
+    key = "automation"
+    title = "Automation / DevOps"
+    blurb = "TODO: Ansible, Terraform, Python, CI."
+    url = "/projects/automation/"

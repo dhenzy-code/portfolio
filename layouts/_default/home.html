@@ -1,0 +1,44 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ site.Params.author }}</h1>
+  <p class="lede">{{ site.Params.description }}</p>
+  <ul class="hero-links">
+    {{ with site.Params.github }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
+    {{ with site.Params.linkedin }}<li><a href="{{ . }}">LinkedIn</a></li>{{ end }}
+    {{ with site.Params.email }}<li><a href="mailto:{{ . }}">Email</a></li>{{ end }}
+  </ul>
+</section>
+
+<section aria-labelledby="tracks-h">
+  <h2 id="tracks-h">Role tracks</h2>
+  <div class="role-grid">
+    {{ range site.Params.roles.items }}
+      {{ partial "role-track.html" (dict "role" .) }}
+    {{ end }}
+  </div>
+</section>
+
+{{ $featured := where (where site.RegularPages "Section" "projects") "Params.featured" true }}
+{{ if $featured }}
+<section aria-labelledby="featured-h">
+  <h2 id="featured-h">Featured projects</h2>
+  <div class="card-grid">
+    {{ range first 3 $featured }}
+      {{ partial "project-card.html" (dict "page" .) }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $labs := where (where site.RegularPages "Section" "projects") "Params.categories" "intersect" (slice "network-labs") }}
+{{ if $labs }}
+<section aria-labelledby="labs-h">
+  <h2 id="labs-h">Latest labs</h2>
+  <div class="card-grid">
+    {{ range first 3 $labs }}
+      {{ partial "project-card.html" (dict "page" .) }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
