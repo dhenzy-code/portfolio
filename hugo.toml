@@ -1,5 +1,8 @@
-baseURL = "https://REPLACE-ME.vercel.app/"
-locale = "en-US"
+# ---------------------------------------------------------------------------
+# Site
+# ---------------------------------------------------------------------------
+baseURL = "https://REPLACE-ME.vercel.app/"   # TODO: set to your Vercel URL or custom domain
+locale = "en-US"                              # was languageCode; required by Hugo >= 0.158
 defaultContentLanguage = "en"
 title = "TODO: Your Name — Network & Systems Engineer"
 enableRobotsTXT = true
@@ -8,42 +11,55 @@ enableGitInfo = false
 # Keep the build lean; drop these if you later want tag/category pages
 disableKinds = ["taxonomy", "term"]
 
+# ---------------------------------------------------------------------------
+# Pagination
+# ---------------------------------------------------------------------------
 [pagination]
   pagerSize = 10
 
+# ---------------------------------------------------------------------------
+# Markdown
+# ---------------------------------------------------------------------------
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true            # required for Mermaid + inline HTML in content
+      unsafe = true                          # required for Mermaid + inline HTML
   [markup.highlight]
-    noClasses = false
+    noClasses = false                        # emit classes; styles come from static/css/syntax*.css
     lineNos = false
-    style = "github"           # dark override handled in CSS
+    style = "github"                         # light style; dark handled by syntax-dark.css
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
 
+# ---------------------------------------------------------------------------
+# Site params
+# ---------------------------------------------------------------------------
 [params]
   author = "TODO: Your Name"
   description = "TODO: one-line positioning statement (network & systems, open to all tracks)"
-  socialImage = "/images/social-default.png"   # TODO: replace placeholder image
+  socialImage = "/images/social-default.png" # TODO: replace placeholder image
   email = "TODO: you@example.com"
   github = "https://github.com/TODO"
   linkedin = "https://www.linkedin.com/in/TODO"
 
-[params.roles]
-  [[params.roles.items]]
-    key = "network"
-    title = "Network Engineering"
-    blurb = "TODO: routing, switching, labs (OSPF, BGP, VLANs)."
-    url = "/projects/network-labs/"
-  [[params.roles.items]]
-    key = "systems"
-    title = "Systems Administration"
-    blurb = "TODO: Linux, Windows Server, virtualization."
-    url = "/projects/systems/"
-  [[params.roles.items]]
-    key = "automation"
-    title = "Automation / DevOps"
-    blurb = "TODO: Ansible, Terraform, Python, CI."
-    url = "/projects/automation/"
+# ---------------------------------------------------------------------------
+# Role-track cards (rendered on the home page)
+# ---------------------------------------------------------------------------
+[[params.roles]]
+  key = "network"
+  title = "Network Engineering"
+  blurb = "TODO: routing, switching, labs (OSPF, BGP, VLANs)."
+  url = "/projects/network-labs/"
+
+[[params.roles]]
+  key = "systems"
+  title = "Systems Administration"
+  blurb = "TODO: Linux, Windows Server, virtualization."
+  url = "/projects/systems/"
+
+[[params.roles]]
+  key = "automation"
+  title = "Automation / DevOps"
+  blurb = "TODO: Ansible, Terraform, Python, CI."
+  url = "/projects/automation/"

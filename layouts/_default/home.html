@@ -12,7 +12,7 @@
 <section aria-labelledby="tracks-h">
   <h2 id="tracks-h">Role tracks</h2>
   <div class="role-grid">
-    {{ range site.Params.roles.items }}
+    {{ range site.Params.roles }}
       {{ partial "role-track.html" (dict "role" .) }}
     {{ end }}
   </div>
