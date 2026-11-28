@@ -42,6 +42,7 @@ disableKinds = ["taxonomy", "term"]
   email = "TODO: you@example.com"
   github = "https://github.com/TODO"
   linkedin = "https://www.linkedin.com/in/TODO"
+  jobTitle = "TODO: Network & Systems Engineer"
 
 # ---------------------------------------------------------------------------
 # Role-track cards (rendered on the home page)
