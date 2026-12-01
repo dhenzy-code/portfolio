@@ -43,6 +43,7 @@ disableKinds = ["taxonomy", "term"]
   github = "https://github.com/TODO"
   linkedin = "https://www.linkedin.com/in/TODO"
   jobTitle = "TODO: Network & Systems Engineer"
+  launchReady = false        # flip to true when real content is in; enables indexing + sitemap
 
 # ---------------------------------------------------------------------------
 # Role-track cards (rendered on the home page)

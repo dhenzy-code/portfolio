@@ -3,13 +3,13 @@
 /resources/_gen/
 /.hugo_build.lock
 
-# Node (only if you ever add tooling; keep out of the way)
+# Node (only if tooling is added later)
 /node_modules/
 
 # Vercel
 /.vercel/
 
-# OS / editor noise
+# OS / editor
 .DS_Store
 Thumbs.db
 *.swp

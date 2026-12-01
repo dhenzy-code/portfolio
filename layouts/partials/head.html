@@ -5,21 +5,22 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
 
+  {{/* Social / OG */}}
+  {{ $img := site.Params.socialImage }}
+  {{ with .Params.socialImage }}{{ $img = . }}{{ end }}
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{ $img := site.Params.socialImage }}
-  {{ with .Params.socialImage }}{{ $img = . }}{{ end }}
   <meta property="og:image" content="{{ $img | absURL }}">
   <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}" media="(prefers-color-scheme: light)">
-<link rel="stylesheet" href="{{ "css/syntax-dark.css" | relURL }}" media="(prefers-color-scheme: dark)">
+  {{/* Stylesheets */}}
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="{{ "css/syntax-dark.css" | relURL }}" media="(prefers-color-scheme: dark)">
 
-  {{/* Mermaid: only load on pages that use it */}}
-  {{ if .HasShortcode "mermaid" }}{{/* noop, kept for clarity */}}{{ end }}
-  {{ if .Fragments }}{{ end }}
+  {{/* Mermaid: only load on pages that contain a rendered diagram */}}
   {{ $hasMermaid := false }}
   {{ if .Content }}{{ $hasMermaid = in .Content "class=\"mermaid\"" }}{{ end }}
   {{ if $hasMermaid }}
@@ -34,6 +35,7 @@
   </script>
   {{ end }}
 
+  {{/* Person JSON-LD on the home page only */}}
   {{ if .IsHome }}
   <script type="application/ld+json">
   {
@@ -41,7 +43,7 @@
     "@type": "Person",
     "name": {{ site.Params.author | jsonify }},
     "url": {{ site.BaseURL | jsonify }},
-    "jobTitle": {{ site.Title | jsonify }},
+    "jobTitle": {{ site.Params.jobTitle | jsonify }},
     "sameAs": [
       {{ with site.Params.github }}{{ . | jsonify }}{{ end }}{{ if and site.Params.github site.Params.linkedin }},{{ end }}{{ with site.Params.linkedin }}{{ . | jsonify }}{{ end }}
     ]
